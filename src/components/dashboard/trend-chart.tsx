@@ -1,6 +1,6 @@
 "use client"
 
-import { Bar, BarChart, Line, LineChart, XAxis, YAxis, Tooltip } from "recharts"
+import { Line, LineChart, XAxis, YAxis, Tooltip } from "recharts"
 
 import {
   Card,
@@ -31,7 +31,7 @@ const chartConfig = {
 
 export default function TrendChart({ data }: TrendChartProps) {
   return (
-    <Card className="xl:col-span-2">
+    <Card>
       <CardHeader>
         <CardTitle>Value Realization Trends</CardTitle>
         <CardDescription>Monthly realized vs. target value.</CardDescription>

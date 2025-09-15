@@ -10,7 +10,6 @@ import { kpiData, trendData, tableData, alerts } from '@/lib/data';
 import TrendChart from '@/components/dashboard/trend-chart';
 import ValueRealizationTable from '@/components/dashboard/value-realization-table';
 import AlertsCard from '@/components/dashboard/alerts-card';
-import PredictiveAnalysis from '@/components/dashboard/predictive-analysis';
 
 export default function DashboardPage() {
   return (
@@ -27,11 +26,8 @@ export default function DashboardPage() {
                 <KpiCard key={kpi.title} {...kpi} />
               ))}
             </div>
-            <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-4 md:gap-8">
               <TrendChart data={trendData} />
-              <div className="xl:col-span-1">
-                <PredictiveAnalysis />
-              </div>
             </div>
             <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
               <ValueRealizationTable data={tableData} />
