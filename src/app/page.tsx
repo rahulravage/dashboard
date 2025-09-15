@@ -6,15 +6,14 @@ import {
 import AppSidebar from '@/components/layout/sidebar';
 import Header from '@/components/layout/header';
 import KpiCard from '@/components/dashboard/kpi-card';
-import { kpiData, trendData, tableData, alerts } from '@/lib/data';
+import { kpiData, trendData } from '@/lib/data';
 import TrendChart from '@/components/dashboard/trend-chart';
-import ValueRealizationTable from '@/components/dashboard/value-realization-table';
-import AlertsCard from '@/components/dashboard/alerts-card';
+import CurrentVisitsChart from '@/components/dashboard/current-visits-chart';
 
 export default function DashboardPage() {
   return (
     <SidebarProvider>
-      <Sidebar>
+      <Sidebar collapsible="icon" variant="sidebar">
         <AppSidebar />
       </Sidebar>
       <SidebarInset>
@@ -22,16 +21,13 @@ export default function DashboardPage() {
           <Header />
           <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8">
             <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
-              {kpiData.map((kpi) => (
-                <KpiCard key={kpi.title} {...kpi} />
+              {kpiData.map((kpi, index) => (
+                <KpiCard key={kpi.title} {...kpi} cardIndex={index} />
               ))}
             </div>
-            <div className="grid gap-4 md:gap-8">
-              <TrendChart data={trendData} />
-            </div>
-            <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
-              <ValueRealizationTable data={tableData} />
-              <AlertsCard alerts={alerts} />
+            <div className="grid gap-4 md:gap-8 lg:grid-cols-5">
+              <TrendChart data={trendData} className="lg:col-span-3"/>
+              <CurrentVisitsChart className="lg:col-span-2"/>
             </div>
           </main>
         </div>

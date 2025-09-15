@@ -1,6 +1,6 @@
 "use client"
 
-import { Line, LineChart, XAxis, YAxis, Tooltip } from "recharts"
+import { Line, LineChart, XAxis, YAxis, Tooltip, CartesianGrid, BarChart, Bar, Legend } from "recharts"
 
 import {
   Card,
@@ -13,32 +13,34 @@ import {
   ChartContainer,
   ChartTooltipContent,
 } from "@/components/ui/chart"
+import { cn } from "@/lib/utils"
 
 type TrendChartProps = {
-  data: { month: string; realized: number; target: number }[]
+  data: { month: string; realized: number; target: number }[],
+  className?: string;
 }
 
 const chartConfig = {
   realized: {
-    label: "Realized Value",
+    label: "Team A",
     color: "hsl(var(--chart-1))",
   },
   target: {
-    label: "Target Value",
+    label: "Team B",
     color: "hsl(var(--chart-2))",
   },
 }
 
-export default function TrendChart({ data }: TrendChartProps) {
+export default function TrendChart({ data, className }: TrendChartProps) {
   return (
-    <Card>
+    <Card className={cn("shadow-sm border-none", className)}>
       <CardHeader>
-        <CardTitle>Value Realization Trends</CardTitle>
-        <CardDescription>Monthly realized vs. target value.</CardDescription>
+        <CardTitle>Website Visits</CardTitle>
+        <CardDescription>Monthly unique visitors</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="h-[300px] w-full">
-          <LineChart
+          <BarChart
             accessibilityLayer
             data={data}
             margin={{
@@ -46,6 +48,7 @@ export default function TrendChart({ data }: TrendChartProps) {
               right: 12,
             }}
           >
+            <CartesianGrid vertical={false} />
             <XAxis
               dataKey="month"
               tickLine={false}
@@ -57,25 +60,35 @@ export default function TrendChart({ data }: TrendChartProps) {
               tickLine={false}
               axisLine={false}
               tickMargin={8}
-              tickFormatter={(value) => `$${value/1000}k`}
             />
-            <Tooltip cursor={false} content={<ChartTooltipContent indicator="line" formatter={(value, name) => `$${(Number(value)/1000).toFixed(0)}k`}/>} />
-            <Line
-              dataKey="realized"
-              type="monotone"
-              stroke="var(--color-realized)"
-              strokeWidth={2}
-              dot={true}
-            />
-            <Line
+            <Tooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+             <Legend content={({ payload }) => {
+              return (
+                <div className="flex justify-end gap-4">
+                  {payload?.map((item) => (
+                     <div key={item.value} className="flex items-center gap-2 text-sm">
+                       <div className="h-2 w-2 rounded-full" style={{ backgroundColor: item.color }} />
+                       {item.value}
+                     </div>
+                   ))}
+                </div>
+              )
+            }} />
+            <Bar
               dataKey="target"
-              type="monotone"
-              stroke="var(--color-target)"
-              strokeWidth={2}
-              dot={false}
-              strokeDasharray="4 4"
+              fill="var(--color-target)"
+              radius={4}
+              barSize={10}
+              name="Team B"
             />
-          </LineChart>
+            <Bar
+              dataKey="realized"
+              fill="var(--color-realized)"
+              radius={4}
+              barSize={10}
+              name="Team A"
+            />
+          </BarChart>
         </ChartContainer>
       </CardContent>
     </Card>

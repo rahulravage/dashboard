@@ -4,24 +4,26 @@ import Link from "next/link"
 import {
   FileText,
   PanelLeft,
+  Bell,
+  MessageSquare,
 } from "lucide-react"
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import AppSidebar from "./sidebar"
+import { useSidebar } from "../ui/sidebar"
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
 
 export default function Header() {
+  const { isMobile } = useSidebar();
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
-      <Sheet>
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 bg-background px-4 sm:px-6">
+      {!isMobile && (
+         <div className="flex-1">
+            <h1 className="text-xl font-semibold">Hi, Welcome back</h1>
+         </div>
+      )}
+       <Sheet>
         <SheetTrigger asChild>
           <Button size="icon" variant="outline" className="sm:hidden">
             <PanelLeft className="h-5 w-5" />
@@ -32,28 +34,21 @@ export default function Header() {
           <AppSidebar isMobile={true} />
         </SheetContent>
       </Sheet>
-      <Breadcrumb className="hidden md:flex">
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="#">Dashboard</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>Overview</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-      <div className="relative ml-auto flex-1 md:grow-0">
-        {/* Search input could go here */}
+      
+      <div className="flex items-center gap-4 ml-auto">
+        <Button variant="ghost" size="icon" className="rounded-full">
+            <Bell className="h-5 w-5" />
+            <span className="sr-only">Notifications</span>
+        </Button>
+        <Button variant="ghost" size="icon" className="rounded-full">
+            <MessageSquare className="h-5 w-5" />
+            <span className="sr-only">Messages</span>
+        </Button>
+        <Avatar>
+            <AvatarImage src="https://picsum.photos/seed/1/32/32" />
+            <AvatarFallback>AV</AvatarFallback>
+        </Avatar>
       </div>
-      <Button size="sm" className="h-8 gap-1 bg-primary hover:bg-primary/90">
-        <FileText className="h-3.5 w-3.5" />
-        <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-          Generate Report
-        </span>
-      </Button>
     </header>
   )
 }

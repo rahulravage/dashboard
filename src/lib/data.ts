@@ -1,48 +1,49 @@
-import { DollarSign, Users, Activity, BarChart } from 'lucide-react';
+import { DollarSign, Users, Activity, TrendingUp } from 'lucide-react';
 
 export const kpiData = [
   {
-    title: 'Total Realized Value',
-    value: '$45,231.89',
-    description: 'from last month',
+    title: 'Monthly Sales',
+    value: '714k',
+    description: 'vs. last month',
+    icon: TrendingUp,
+    change: 12,
+  },
+  {
+    title: 'Total Sales',
+    value: '1.35m',
+    description: 'vs. last month',
     icon: DollarSign,
-    change: 20.1,
+    change: -2.1,
   },
   {
-    title: 'Active Customers',
-    value: '+2350',
-    description: 'from last month',
+    title: 'Total Order',
+    value: '1.72m',
+    description: 'vs. last month',
     icon: Users,
-    change: 180.1,
+    change: 5.6,
   },
   {
-    title: 'Adoption Rate',
-    value: '82.4%',
-    description: 'from last month',
-    icon: BarChart,
-    change: 12.2,
-  },
-  {
-    title: 'Customer Health',
-    value: '91%',
-    description: 'since last quarter',
+    title: 'New Customer',
+    value: '234',
+    description: 'vs. last month',
     icon: Activity,
-    change: -2.3,
+    change: -1.2,
   },
 ];
 
 export const trendData = [
-    { month: "January", realized: 18600, target: 20000 },
-    { month: "February", realized: 30500, target: 28000 },
-    { month: "March", realized: 23700, target: 25000 },
-    { month: "April", realized: 27800, target: 29000 },
-    { month: "May", realized: 18900, target: 22000 },
-    { month: "June", realized: 23900, target: 24000 },
-    { month: "July", realized: 34900, target: 32000 },
-    { month: "August", realized: 36200, target: 35000 },
-    { month: "September", realized: 31200, target: 33000 },
-    { month: "October", realized: 41300, target: 40000 },
-    { month: "November", realized: 45231, target: 43000 },
+    { month: "Jan", realized: 186, target: 80 },
+    { month: "Feb", realized: 305, target: 200 },
+    { month: "Mar", realized: 237, target: 120 },
+    { month: "Apr", realized: 278, target: 180 },
+    { month: "May", realized: 189, target: 100 },
+    { month: "Jun", realized: 239, target: 150 },
+    { month: "Jul", realized: 349, target: 220 },
+    { month: "Aug", realized: 200, target: 180 },
+    { month: "Sep", realized: 280, target: 250 },
+    { month: "Oct", realized: 190, target: 150 },
+    { month: "Nov", realized: 240, target: 200 },
+    { month: "Dec", realized: 300, target: 280 },
 ];
 
 export const tableData = [
